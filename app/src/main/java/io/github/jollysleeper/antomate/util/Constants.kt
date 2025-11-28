@@ -75,5 +75,13 @@ object Constants {
         const val ACTION_CHANNEL_ID = "network_actions"
         const val DEBOUNCE_MS = 30_000L // 30 seconds
     }
+    
+    /**
+     * ADB commands for permissions
+     */
+    object Adb {
+        const val PACKAGE_NAME = "io.github.jollysleeper.antomate"
+        const val WRITE_SECURE_SETTINGS_COMMAND = "adb shell pm grant $PACKAGE_NAME android.permission.WRITE_SECURE_SETTINGS"
+    }
 }
 

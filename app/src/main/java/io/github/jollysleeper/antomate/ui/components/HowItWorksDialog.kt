@@ -1,5 +1,9 @@
 package io.github.jollysleeper.antomate.ui.components
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -142,6 +147,8 @@ private fun TailscaleModeInfo() {
 
 @Composable
 private fun PrivateDnsModeInfo() {
+    val context = LocalContext.current
+    
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         InfoItem(
             icon = Icons.Default.Settings,
@@ -173,6 +180,18 @@ private fun PrivateDnsModeInfo() {
             title = "Permission Required",
             text = "Requires WRITE_SECURE_SETTINGS permission via ADB to modify system DNS settings"
         )
+        
+        // Copyable ADB command
+        CopyableCommand(
+            command = Constants.Adb.WRITE_SECURE_SETTINGS_COMMAND,
+            onCopy = {
+                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                val clip = ClipData.newPlainText("ADB Command", Constants.Adb.WRITE_SECURE_SETTINGS_COMMAND)
+                clipboard.setPrimaryClip(clip)
+                Toast.makeText(context, "Command copied!", Toast.LENGTH_SHORT).show()
+            }
+        )
+        
         InfoItem(
             icon = Icons.Default.Notifications,
             title = "Background Service",
@@ -214,6 +233,43 @@ private fun InfoItem(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+@Composable
+private fun CopyableCommand(
+    command: String,
+    onCopy: () -> Unit
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 36.dp), // Align with InfoItem text
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = MaterialTheme.shapes.small
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = command,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f)
+            )
+            FilledTonalIconButton(
+                onClick = onCopy,
+                modifier = Modifier.size(32.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ContentCopy,
+                    contentDescription = "Copy command",
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
     }
 }
