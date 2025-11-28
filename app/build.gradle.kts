@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "io.github.jollysleeper.andtomate"
+    namespace = "io.github.jollysleeper.antomate"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.jollysleeper.andtomate"
+        applicationId = "io.github.jollysleeper.antomate"
         minSdk = 29
         targetSdk = 36
         versionCode = 1

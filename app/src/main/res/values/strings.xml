@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Andtomate</string>
+    <string name="app_name">Antomate</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">Network Monitoring</string>
-    <string name="notification_title">Andtomate Active</string>
+    <string name="notification_title">Antomate Active</string>
     <string name="notification_text">Monitoring network changes to manage VPN connection</string>
 
     <!-- UI strings -->

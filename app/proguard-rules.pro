@@ -30,17 +30,17 @@
 -dontwarn kotlinx.coroutines.**
 
 # Keep data classes for DataStore (reflection usage)
--keep class io.github.jollysleeper.andtomate.data.** { *; }
+-keep class io.github.jollysleeper.antomate.data.** { *; }
 
 # Keep Service and Receiver classes (accessed by Android framework)
--keep class io.github.jollysleeper.andtomate.service.** { *; }
--keep class io.github.jollysleeper.andtomate.receiver.** { *; }
+-keep class io.github.jollysleeper.antomate.service.** { *; }
+-keep class io.github.jollysleeper.antomate.receiver.** { *; }
 
 # Keep MainActivity (entry point)
--keep class io.github.jollysleeper.andtomate.MainActivity { *; }
+-keep class io.github.jollysleeper.antomate.MainActivity { *; }
 
 # Optimize other app classes (ViewModel, etc.)
--keepclassmembers class io.github.jollysleeper.andtomate.MainViewModel {
+-keepclassmembers class io.github.jollysleeper.antomate.MainViewModel {
     public <methods>;
 }
 

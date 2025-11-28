@@ -1,4 +1,4 @@
-# Andtomate
+# Antomate
 
 A lightweight Android app that automatically manages network connections based on your network type (mobile data vs WiFi).
 
@@ -16,7 +16,7 @@ A lightweight Android app that automatically manages network connections based o
 - 📱 **Foreground Service**: Reliable background operation with persistent notification
 - 🔄 **Auto-restart**: Survives device reboots when automation is enabled
 - 🎨 **Modern UI**: Clean Compose interface with status indicators and mode selector
-- 🖼️ **Edge-to-Edge Display**: Full-screen immersive UI following Android 15 guidelines
+ - 🖼️ **Edge-to-Edge Display**: Full-screen immersive UI following Android 15 guidelines
 
 ## Requirements
 
@@ -78,7 +78,7 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 #### Option 1: Tailscale VPN Mode (Default)
 
 1. **Install Tailscale**: Make sure Tailscale app is installed and logged in
-2. **Launch App**: Open "Andtomate"
+2. **Launch App**: Open "Antomate"
 3. **Select Mode**: Choose "Tailscale" in the Automation Mode card
 4. **Enable Automation**: Toggle "Enable Automation" switch
 5. **Grant Permissions**: Allow network and notification permissions
@@ -93,11 +93,11 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 
 1. **Grant ADB Permission** (one-time setup):
    ```bash
-   adb shell pm grant io.github.jollysleeper.andtomate android.permission.WRITE_SECURE_SETTINGS
+   adb shell pm grant io.github.jollysleeper.antomate android.permission.WRITE_SECURE_SETTINGS
    ```
 
 2. **Configure DNS**:
-   - Launch "Andtomate"
+   - Launch "Antomate"
    - Select "Private DNS" in Automation Mode card
    - Enter your DNS hostname (e.g., `dns.adguard.com`, `dns.google`)
    - Tap "Save DNS Hostname"
@@ -232,7 +232,7 @@ Intent("com.tailscale.ipn.DISCONNECT_VPN").apply {
 app/
 ├── src/main/
 │   ├── AndroidManifest.xml
-│   ├── java/com/andtomate/tailscale/
+│   ├── java/com/antomate/tailscale/
 │   │   ├── MainActivity.kt           # Compose UI
 │   │   ├── MainViewModel.kt          # UI state management
 │   │   ├── service/
