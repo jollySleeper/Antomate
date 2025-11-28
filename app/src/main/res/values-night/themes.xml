@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 
+        Compose Material3 theme - Dark Mode
+        Uses Android's base NoActionBar theme for proper edge-to-edge support
+        Material3 colors and typography are handled by TailscaleAutoConnectTheme Compose theme
+    -->
+    <style name="Theme.Andtomate" parent="android:Theme.Material.NoActionBar">
+        <!-- Enable edge-to-edge -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <!-- Edge-to-edge layout support -->
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="p">shortEdges</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+    </style>
+</resources>

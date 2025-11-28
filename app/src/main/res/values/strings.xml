@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Andtomate</string>
+
+    <!-- Service notification -->
+    <string name="notification_channel_name">Network Monitoring</string>
+    <string name="notification_title">Andtomate Active</string>
+    <string name="notification_text">Monitoring network changes to manage VPN connection</string>
+
+    <!-- UI strings -->
+    <string name="enable_automation">Enable Automation</string>
+    <string name="start_monitoring">Start Monitoring</string>
+    <string name="stop_monitoring">Stop Monitoring</string>
+    <string name="connect_now">Connect Now</string>
+    <string name="disconnect_now">Disconnect Now</string>
+    <string name="last_network">Last Network</string>
+    <string name="last_action">Last Action</string>
+    <string name="monitoring_active">Monitoring Active</string>
+    <string name="monitoring_inactive">Monitoring Inactive</string>
+</resources>
